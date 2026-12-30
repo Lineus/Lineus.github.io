@@ -1,0 +1,424 @@
+{
+  "updatedAt": "2026.12.30",
+  "courses": [
+    {
+      "id": "reform-history",
+      "name": "中国改革开放史",
+      "category": "人文通识",
+      "semester": "2026 秋",
+      "teacher": "李建琴",
+      "summary": "“四史”课程。考核形式为小论文。系统梳理 1978 年以来中国八大领域改革脉络。",
+      "review": null,
+      "pastExams": {
+        "compilations": [],
+        "years": []
+      },
+      "openBook": [],
+      "reviewMaterials": [],
+      "assignments": [
+        {
+          "title": "第一次思考题：中国外贸依存度先升后降的必然性分析",
+          "format": "PDF",
+          "url": "/assets/study/courses/reform-history/assignments/hw1-foreign-trade.pdf",
+          "note": "思考题作业"
+        },
+        {
+          "title": "第二次思考题：《长三角区域一体化发展规划纲要》举措分析",
+          "format": "PDF",
+          "url": "/assets/study/courses/reform-history/assignments/hw2-yangtze-delta.pdf",
+          "note": "思考题作业"
+        },
+        {
+          "title": "第三次思考题：国企与民企在技术创新与“卡脖子”中的分工",
+          "format": "PDF",
+          "url": "/assets/study/courses/reform-history/assignments/hw3-soe-private-innovation.pdf",
+          "note": "思考题作业"
+        },
+        {
+          "title": "第四次思考题：社会保障制度改革思考",
+          "format": "PDF",
+          "url": "/assets/study/courses/reform-history/assignments/hw4-social-security.pdf",
+          "note": "思考题作业"
+        },
+        {
+          "title": "课程论文：从“分税”到“分事”——财政分权视角下分税制改革三十年",
+          "format": "PDF",
+          "url": "/assets/study/courses/reform-history/assignments/course-paper.pdf",
+          "note": "期末课程论文"
+        }
+      ],
+      "lectureNotes": [
+        {
+          "date": "2026-09-15",
+          "title": "第一讲：中国经济体制改革与经济发展",
+          "file": "/assets/study/courses/reform-history/lectures/2026-09-15.md",
+          "summary": "从计划经济向社会主义市场经济转型及成就挑战"
+        },
+        {
+          "date": "2026-09-20",
+          "title": "第二讲：中国对外开放进程与对外贸易发展",
+          "file": "/assets/study/courses/reform-history/lectures/2026-09-20.md",
+          "summary": "特区到入世与双循环，外贸外资及汇率并轨演进"
+        },
+        {
+          "date": "2026-09-22",
+          "title": "第三讲：中国农村改革与农业发展",
+          "file": "/assets/study/courses/reform-history/lectures/2026-09-22.md",
+          "summary": "土地三权分置、双层经营、粮食安全与脱贫振兴"
+        },
+        {
+          "date": "2026-09-29",
+          "title": "第四讲：中国城镇化进程与区域协调发展",
+          "file": "/assets/study/courses/reform-history/lectures/2026-09-29.md",
+          "summary": "城镇化四阶段转型及四大板块与区域协调发展格局"
+        },
+        {
+          "date": "2026-10-13",
+          "title": "第五讲：中国国有企业改革与民营经济发展",
+          "file": "/assets/study/courses/reform-history/lectures/2026-10-13.md",
+          "summary": "国企放权混改脱困与民营经济56789地位跃升"
+        },
+        {
+          "date": "2026-10-20",
+          "title": "第六讲：中国银行业改革与资本市场发展",
+          "file": "/assets/study/courses/reform-history/lectures/2026-10-20.md",
+          "summary": "银行市场化转型、多层次资本市场与金融五篇大文章"
+        },
+        {
+          "date": "2026-10-27",
+          "title": "第七讲：中国财政体制与税收制度改革",
+          "file": "/assets/study/courses/reform-history/lectures/2026-10-27.md",
+          "summary": "分税制与国地税合并、现代预算及税制现代化演进"
+        },
+        {
+          "date": "2026-11-03",
+          "title": "第八讲：中国劳动与社会保障制度改革",
+          "file": "/assets/study/courses/reform-history/lectures/2026-11-03.md",
+          "summary": "劳动力市场化配置、城乡社保统筹与投资于民展望"
+        }
+      ]
+    },
+    {
+      "id": "modern-figures",
+      "name": "中国近现代人物研究",
+      "category": "人文通识",
+      "semester": "2026 秋冬",
+      "teacher": "肖如平 / 陈红民",
+      "summary": "通识核心课程。考核形式为期末开卷。以人物专题串联晚清变局至 1945 年的近现代史。",
+      "review": null,
+      "pastExams": {
+        "compilations": [],
+        "years": []
+      },
+      "openBook": [
+        {
+          "title": "中国近现代人物研究 · 开卷速查手册",
+          "format": "PDF",
+          "url": "/assets/study/courses/modern-figures/open-book/open-book-handbook.pdf",
+          "note": "覆盖全 14 讲人物专题与考场答题骨架（20 页）"
+        }
+      ],
+      "reviewMaterials": [],
+      "assignments": [
+        {
+          "title": "讨论课讲稿：梁启超——“维新”与“共和”之间",
+          "format": "PDF",
+          "url": "/assets/study/courses/modern-figures/assignments/liang-qichao-speech.pdf",
+          "note": "课堂讨论讲稿"
+        },
+        {
+          "title": "讨论课讲稿：袁世凯——能力与时代方向的错位",
+          "format": "PDF",
+          "url": "/assets/study/courses/modern-figures/assignments/yuan-shikai-speech.pdf",
+          "note": "课堂讨论讲稿"
+        },
+        {
+          "title": "讨论课展示课件：袁世凯——能力与时代方向的错位",
+          "format": "PDF",
+          "url": "/assets/study/courses/modern-figures/assignments/yuan-shikai-slides.pdf",
+          "note": "展示幻灯片（14 页）"
+        },
+        {
+          "title": "讨论课笔记：宋氏三姐妹与抗战中的女性",
+          "format": "PDF",
+          "url": "/assets/study/courses/modern-figures/assignments/soong-sisters-notes.pdf",
+          "note": "课堂讨论发言稿"
+        }
+      ],
+      "lectureNotes": [
+        {
+          "date": "2026-09-14",
+          "title": "绪论：历史认知与近现代人物评价方法",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-09-14.md",
+          "summary": "以人带史，阐释史学构成与近现代人物评价四原则"
+        },
+        {
+          "date": "2026-09-21",
+          "title": "慈禧：权力之路与晚清政治",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-09-21.md",
+          "summary": "剖析慈禧权力之路、平衡术与晚清专制体制困局"
+        },
+        {
+          "date": "2026-09-28",
+          "title": "曾国藩：圣相、元凶与晚清官僚之道",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-09-28.md",
+          "summary": "评析曾国藩湘军崛起、央地权力下移与历史评价变迁"
+        },
+        {
+          "date": "2026-10-12",
+          "title": "李鸿章：近代外交的开创者",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-10-12.md",
+          "summary": "梳理李鸿章淮军起家、洋务海防与五大外交思想"
+        },
+        {
+          "date": "2026-10-19",
+          "title": "梁启超：史学家、文学家与政治弄潮儿",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-10-19.md",
+          "summary": "展现梁启超史学文学建树及四阶段宪政思想演进"
+        },
+        {
+          "date": "2026-10-26",
+          "title": "张謇：从状元郎到“南通模式”",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-10-26.md",
+          "summary": "记录状元张謇下海办厂、立宪转向及南通模式得失"
+        },
+        {
+          "date": "2026-11-02",
+          "title": "袁世凯：从晚清重臣到洪宪皇帝",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-11-02.md",
+          "summary": "追踪袁世凯从清末新政到民国总统及洪宪帝制败亡"
+        },
+        {
+          "date": "2026-11-09",
+          "title": "张学良：从“不抵抗将军”到“民族英雄”",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-11-09.md",
+          "summary": "解析张学良由东北易帜、九一八不抵抗到西安事变"
+        },
+        {
+          "date": "2026-11-16",
+          "title": "宋氏三姐妹：婚姻、亲情与抗战",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-11-16.md",
+          "summary": "勾勒宋氏三姐妹政治联姻、亲情撕裂与抗战贡献"
+        },
+        {
+          "date": "2026-11-23",
+          "title": "汪精卫：从革命愤青到汉奸的投敌之路",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-11-23.md",
+          "summary": "剖析汪精卫从刺杀载沣的革命者沦为汉奸之轨迹"
+        },
+        {
+          "date": "2026-11-30",
+          "title": "竺可桢：浙大校长与科学奠基人",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-11-30.md",
+          "summary": "呈现竺可桢主政浙大十三年、科学奠基与留守抉择"
+        },
+        {
+          "date": "2026-12-07",
+          "title": "孙中山（上）：政治符号与走向共和的革命道路",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-12-07.md",
+          "summary": "辨析孙中山政治符号，梳理其自改良至同盟会革命路"
+        },
+        {
+          "date": "2026-12-14",
+          "title": "孙中山（下）：从临时大总统到“革命尚未成功”",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-12-14.md",
+          "summary": "评述孙中山民初让位、二次革命与联俄容共抉择"
+        },
+        {
+          "date": "2026-12-21",
+          "title": "政治判断与危机：抗战胜利前后的蒋介石与毛泽东",
+          "file": "/assets/study/courses/modern-figures/lectures/2026-12-21.md",
+          "summary": "对照 1945 年胜利前后蒋毛危机应对与组织分野"
+        }
+      ]
+    },
+    {
+      "id": "intro-engineering",
+      "name": "工程导论",
+      "category": "工高辅修",
+      "semester": "2026 秋",
+      "teacher": "顾征",
+      "summary": "工高班辅修课程。考核形式为小组展示。围绕“什么是工程”展开系统探讨。",
+      "review": null,
+      "pastExams": {
+        "compilations": [],
+        "years": []
+      },
+      "openBook": [],
+      "reviewMaterials": [],
+      "assignments": [
+        {
+          "title": "展示课件：AI 对机械工程专业的影响",
+          "format": "PDF",
+          "url": "/assets/study/courses/intro-engineering/assignments/ai-impact-slides.pdf",
+          "note": "课堂汇报幻灯片（19 页）"
+        },
+        {
+          "title": "课程文章：AI 对机械工程专业的影响（完整版）",
+          "format": "PDF",
+          "url": "/assets/study/courses/intro-engineering/assignments/ai-impact-essay.pdf",
+          "note": "完整思考论述文稿（6 页）"
+        }
+      ],
+      "lectureNotes": [
+        {
+          "date": "2026-09-27",
+          "title": "课程导论与“什么是工程”",
+          "file": "/assets/study/courses/intro-engineering/lectures/2026-09-27.md",
+          "summary": "工程需在多重现实约束下满足需求并兼具系统视野"
+        },
+        {
+          "date": "2026-10-06",
+          "title": "工程概念辨析与学科发展谱系",
+          "file": "/assets/study/courses/intro-engineering/lectures/2026-10-06.md",
+          "summary": "辨析科工关系、工程八大属性、学科谱系与职业领域"
+        },
+        {
+          "date": "2026-10-11",
+          "title": "AI 赋能各专业、工程过程与核心问题观",
+          "file": "/assets/study/courses/intro-engineering/lectures/2026-10-11.md",
+          "summary": "解析 AI 对各专业影响、CDIO/DMS 与问题观"
+        },
+        {
+          "date": "2026-10-18",
+          "title": "问题解决、工程设计方法与工程师的演进",
+          "file": "/assets/study/courses/intro-engineering/lectures/2026-10-18.md",
+          "summary": "阐释 TRIZ 边界、权衡设计及工程师四个版本演进"
+        },
+        {
+          "date": "2026-10-25",
+          "title": "浙大工科源流、产业洞察与工程人生路径",
+          "file": "/assets/study/courses/intro-engineering/lectures/2026-10-25.md",
+          "summary": "回顾浙大工科源流、AI 产业判断与工程人生四条路"
+        },
+        {
+          "date": "2026-11-01",
+          "title": "面向未来的工程师：AI 时代的知识边界与工程实践",
+          "file": "/assets/study/courses/intro-engineering/lectures/2026-11-01.md",
+          "summary": "剖析五位工程典范、默会知识边界与项目论证方法"
+        }
+      ]
+    },
+    {
+      "id": "engineering-materials",
+      "name": "工程材料",
+      "category": "机械工程",
+      "semester": "2026 秋",
+      "teacher": "尹俊",
+      "summary": "专业基础课程。考核形式为期末闭卷。工程相关材料（主要是金属材料）的基本知识。",
+      "review": null,
+      "pastExams": {
+        "compilations": [],
+        "years": []
+      },
+      "openBook": [],
+      "reviewMaterials": [
+        {
+          "title": "工程材料 · 期末背诵手册",
+          "format": "PDF",
+          "url": "/assets/study/courses/engineering-materials/review-materials/final-memorization-handbook.pdf",
+          "note": "绪论、第 1–6 章与第 8 章全覆盖（99 页）"
+        },
+        {
+          "title": "工程材料 · PPT 标红速背",
+          "format": "PDF",
+          "url": "/assets/study/courses/engineering-materials/review-materials/highlighted-quick-review.pdf",
+          "note": "考前高频重点与标红速记版（23 页）"
+        }
+      ],
+      "assignments": [],
+      "lectureNotes": [
+        {
+          "date": "2026-09-15",
+          "title": "绪论：课程体系、工程材料分类与增材制造",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-09-15.md",
+          "summary": "课程体系定位、增材制造谱系与工程材料四大分类"
+        },
+        {
+          "date": "2026-09-17",
+          "title": "金属的晶体结构、晶体缺陷与结晶",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-09-17.md",
+          "summary": "三大晶体结构参数、晶面晶向指数、晶体缺陷与结晶"
+        },
+        {
+          "date": "2026-09-20",
+          "title": "合金的相结构与金属材料的力学性能",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-09-20.md",
+          "summary": "固溶体与金属化合物相结构、六大力学性能指标"
+        },
+        {
+          "date": "2026-09-22",
+          "title": "黏弹性补充与金属的塑性变形、回复再结晶",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-09-22.md",
+          "summary": "黏弹性补充、滑移孪生塑变机理与回复再结晶三阶段"
+        },
+        {
+          "date": "2026-09-24",
+          "title": "冷热加工分界与二元合金相图基础",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-09-24.md",
+          "summary": "冷热加工分界、匀晶共晶共析相图与杠杆定律计算"
+        },
+        {
+          "date": "2026-09-29",
+          "title": "铁碳相图（一）：纯铁、基本相与特征点计算",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-09-29.md",
+          "summary": "纯铁同素异构、五大基本相与 Fe-Fe₃C 相图"
+        },
+        {
+          "date": "2026-10-08",
+          "title": "铁碳合金结晶演变、杂质影响与碳素钢牌号",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-08.md",
+          "summary": "铁碳合金结晶过程、杂质元素影响与碳素钢牌号"
+        },
+        {
+          "date": "2026-10-13",
+          "title": "碳素钢选材、铸铁石墨化机理与灰口铸铁分类",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-13.md",
+          "summary": "碳素钢选材、铸铁石墨化两阶段与四大灰口铸铁"
+        },
+        {
+          "date": "2026-10-15",
+          "title": "钢的热处理基本原理：奥氏体化、C 曲线与 CCT 曲线",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-15.md",
+          "summary": "钢的奥氏体化、C 曲线三区产物与 CCT 连续冷却"
+        },
+        {
+          "date": "2026-10-20",
+          "title": "普通热处理工艺：退火、正火与淬火",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-20.md",
+          "summary": "退火正火淬火工艺规范、临界温度与淬透性规律"
+        },
+        {
+          "date": "2026-10-22",
+          "title": "回火与钢的表面热处理",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-22.md",
+          "summary": "回火组织演变、两类回火脆性与表面化学热处理"
+        },
+        {
+          "date": "2026-10-27",
+          "title": "合金钢概论、牌号规则与合金元素的作用",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-27.md",
+          "summary": "碳钢不足、四大合金钢牌号与合金元素相图影响"
+        },
+        {
+          "date": "2026-10-29",
+          "title": "各类合金钢：结构钢、工具钢与特殊性能钢",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-10-29.md",
+          "summary": "合金结构钢、高速钢等工具钢及耐磨耐热特殊钢"
+        },
+        {
+          "date": "2026-11-03",
+          "title": "不锈钢分类与非铁金属（铜、铝、轴承合金、钛开篇）",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-11-03.md",
+          "summary": "不锈钢防蚀分类与铜、铝、巴氏合金及纯钛性能"
+        },
+        {
+          "date": "2026-11-05",
+          "title": "钛合金收尾与工程材料选用（第八章）",
+          "file": "/assets/study/courses/engineering-materials/lectures/2026-11-05.md",
+          "summary": "钛合金三类牌号、选材三大原则与轴齿轮综合路线"
+        }
+      ]
+    }
+  ]
+}

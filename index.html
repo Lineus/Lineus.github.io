@@ -6,7 +6,7 @@ layout: none
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Linus 的个人主页，收录我的项目经历、技术栈、文章和兴趣。">
+    <meta name="description" content="Linus 的个人主页，收录我的项目经历、学习天地（课程体验、历年题、开卷与复习资料、课程概要）、技术栈、文章和兴趣。">
     <title>Linus's Homepage</title>
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
     <script>
@@ -32,19 +32,22 @@ layout: none
         <div class="hero-top">
             <span class="wordmark">LINEUS.GITHUB.IO</span>
             <button class="theme-toggle" id="themeToggle" type="button" hidden>
-                <span class="theme-icon" aria-hidden="true">☼</span>
                 <span class="theme-label">浅色模式</span>
             </button>
         </div>
         <div class="hero-copy">
             <h1>哈喽，我是 <span>Linus</span></h1>
             <p class="subtitle">欢迎来我的主页看看 :)</p>
-            <blockquote class="hero-quote">
-                <p class="is-current">生命这么脆弱，联结这么脆弱，理应尽可能地热烈。理应去在任何未知的永别前珍惜所有的灵魂，珍惜身边的每一个人，让每一个瞬间变得热烈，去了解他们，让分别好歹没那么空虚。——Linus</p>
-                <p>我就在这里，不躲不藏，不绕不逃，稳稳地接住你。如果你想，我可以生成一张接住你的照片，你需要我生成吗？</p>
-            </blockquote>
+            <div class="hero-quote-wrap">
+                <blockquote class="hero-quote">
+                    <p class="is-current">生命这么脆弱，联结这么脆弱，理应尽可能地热烈。理应去在任何未知的永别前珍惜所有的灵魂，珍惜身边的每一个人，让每一个瞬间变得热烈，去了解他们，让分别好歹没那么空虚。——Linus</p>
+                    <p>我就在这里，不躲不藏，不绕不逃，稳稳地接住你。如果你想，我可以生成一张接住你的照片，你需要我生成吗？</p>
+                </blockquote>
+                <button class="quote-switch" id="quoteSwitch" type="button" hidden>换一句</button>
+            </div>
             <nav class="hero-nav" aria-label="首页导航">
-                <a href="#projects">项目</a>
+                <a href="#projects">项目经历</a>
+                <a href="#study" class="nav-accent">学习天地</a>
                 <a href="#articles">文章</a>
                 <a href="#games">小游戏</a>
                 <a href="#contact">联系我</a>
@@ -53,7 +56,7 @@ layout: none
     </header>
 
     <main class="container" id="main" tabindex="-1">
-        <div class="grid-layout">
+        <div class="bento-grid">
             <section class="card card--projects" id="projects">
                 <p class="section-kicker" aria-hidden="true">Projects</p>
                 <h2 class="section-title">我的项目经历</h2>
@@ -63,42 +66,17 @@ layout: none
                 </div>
             </section>
 
-            <section class="card card--skills">
-                <p class="section-kicker" aria-hidden="true">Toolkit</p>
-                <h2 class="section-title">技术栈</h2>
-                <div class="skill-group">
-                    <h3 class="group-title">编程语言（按熟练程度排序）</h3>
-                    <ul class="tags" role="list">
-                        <li>Python</li>
-                        <li>C/C++</li>
-                        <li>HTML/CSS</li>
-                        <li>JavaScript</li>
-                        <li>Dart</li>
-                    </ul>
-                </div>
-                <div class="skill-group">
-                    <h3 class="group-title">设计软件（按熟练程度排序）</h3>
-                    <ul class="tags" role="list">
-                        <li>SolidWorks</li>
-                        <li>AutoCAD</li>
-                        <li>LCEDA</li>
-                        <li>NX</li>
-                        <li>Unity Hub</li>
-                    </ul>
-                </div>
-            </section>
-
             <section class="card card--articles" id="articles">
                 <p class="section-kicker" aria-hidden="true">Writing</p>
                 <h2 class="section-title">你可以看看我写的文章</h2>
                 <div class="article-group">
                     <h3 class="group-title">人文相关</h3>
-                    <a href="/assets/articles/一些关于现代和主体性的小思考.md" class="article-btn" data-article>
+                    <a href="/assets/articles/一些关于现代和主体性的小思考.md" class="article-btn" data-article data-category="人文相关">
                         <span class="btn-text">对现代社会和主体性的一些小思考</span>
                         <span class="article-date">更新于 <time datetime="2026-04-08">2026.04.08</time></span>
                         <span class="btn-arrow" aria-hidden="true">→</span>
                     </a>
-                    <a href="/assets/articles/一些随笔.md" class="article-btn" data-article>
+                    <a href="/assets/articles/一些随笔.md" class="article-btn" data-article data-category="人文相关">
                         <span class="btn-text">一些随笔</span>
                         <span class="article-date">更新于 <time datetime="2026-05-27">2026.05.27</time></span>
                         <span class="btn-arrow" aria-hidden="true">→</span>
@@ -106,7 +84,7 @@ layout: none
                 </div>
                 <div class="article-group">
                     <h3 class="group-title">创业相关</h3>
-                    <a href="/assets/articles/眼镜与咖啡.md" class="article-btn" data-article>
+                    <a href="/assets/articles/眼镜与咖啡.md" class="article-btn" data-article data-category="创业相关">
                         <span class="btn-text">参访完校友总部经济园的观点整理</span>
                         <span class="article-date">更新于 <time datetime="2026-04-23">2026.04.23</time></span>
                         <span class="btn-arrow" aria-hidden="true">→</span>
@@ -114,7 +92,7 @@ layout: none
                 </div>
                 <div class="article-group">
                     <h3 class="group-title">一些小诗</h3>
-                    <a href="/assets/articles/一些小诗.md" class="article-btn" data-article>
+                    <a href="/assets/articles/一些小诗.md" class="article-btn" data-article data-category="一些小诗">
                         <span class="btn-text">这里是一些我写的小诗</span>
                         <span class="article-date">更新于 <time datetime="2026-05-27">2026.05.27</time></span>
                         <span class="btn-arrow" aria-hidden="true">→</span>
@@ -122,20 +100,86 @@ layout: none
                 </div>
             </section>
 
-            <section class="card card--hobbies">
-                <p class="section-kicker" aria-hidden="true">Away from the screen</p>
-                <h2 class="section-title">我的其他爱好</h2>
-                <ul class="hobby-list" role="list">
-                    <li>
-                        <a href="/assets/articles/我的鼓手经历.md" class="hobby-item" data-article>
-                            <span class="btn-text">🥁 打架子鼓</span>
-                            <span class="btn-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                    <li>✍️ 写点东西</li>
-                    <li>🍺 喝啤酒</li>
-                </ul>
+            <section class="card card--study" id="study" aria-labelledby="study-heading">
+                <div class="study-header">
+                    <div>
+                        <p class="section-kicker" aria-hidden="true">Study</p>
+                        <h2 class="section-title" id="study-heading">学习天地</h2>
+                        <p class="section-lead">按课程归档课程体验、期末历年题、开卷与复习资料，以及按日期记录的课程概要。</p>
+                    </div>
+                    <p class="study-summary-stats" id="studyMetrics" aria-live="polite">正在加载课程目录…</p>
+                </div>
+
+                <!-- 视图一：课程总览列表 -->
+                <div id="studyListView">
+                    <div class="study-toolbar">
+                        <div class="study-filters" id="studyFilters" role="group" aria-label="按学科分类筛选课程"></div>
+                        <div class="study-search">
+                            <input
+                                type="search"
+                                id="studySearch"
+                                placeholder="搜索课程、历年题、资料或概要…"
+                                aria-label="搜索课程、历年题、资料或概要"
+                                autocomplete="off"
+                            >
+                            <button type="button" class="study-search-clear" id="studySearchClear" aria-label="清空搜索" hidden>×</button>
+                        </div>
+                    </div>
+
+                    <p class="study-notice" id="studyNotice" hidden></p>
+                    <div class="study-grid" id="studyGrid" aria-live="polite"></div>
+
+                    <div class="study-empty" id="studyEmpty" hidden>
+                        <p id="studyEmptyText">没有找到匹配的课程或资料。</p>
+                        <button type="button" class="study-reset-btn" id="studyReset">查看全部课程</button>
+                    </div>
+                </div>
+
+                <!-- 视图二：单门课程档案详情 -->
+                <div class="course-detail" id="studyDetailView" hidden></div>
             </section>
+
+            <div class="bento-stack">
+                <section class="card card--skills" id="skills">
+                    <p class="section-kicker" aria-hidden="true">Toolkit</p>
+                    <h2 class="section-title">技术栈</h2>
+                    <div class="skill-group">
+                        <h3 class="group-title">编程语言（按熟练程度排序）</h3>
+                        <ul class="tags" role="list">
+                            <li>Python</li>
+                            <li>C/C++</li>
+                            <li>HTML/CSS</li>
+                            <li>JavaScript</li>
+                            <li>Dart</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="group-title">设计软件（按熟练程度排序）</h3>
+                        <ul class="tags" role="list">
+                            <li>SolidWorks</li>
+                            <li>AutoCAD</li>
+                            <li>LCEDA</li>
+                            <li>NX</li>
+                            <li>Unity Hub</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="card card--hobbies">
+                    <p class="section-kicker" aria-hidden="true">Hobbies</p>
+                    <h2 class="section-title">我的其他爱好</h2>
+                    <ul class="hobby-list" role="list">
+                        <li>
+                            <a href="/assets/articles/我的鼓手经历.md" class="hobby-item" data-article data-category="我的爱好">
+                                <span class="btn-text">打架子鼓</span>
+                                <span class="btn-arrow" aria-hidden="true">→</span>
+                            </a>
+                        </li>
+                        <li class="hobby-text">写点东西</li>
+                        <li class="hobby-text">喝啤酒</li>
+                    </ul>
+                </section>
+            </div>
 
             <section class="card card--games" id="games">
                 <p class="section-kicker" aria-hidden="true">Arcade</p>
@@ -162,10 +206,18 @@ layout: none
                     </a>
                 </div>
                 <div class="leaderboard">
-                    <h3 class="group-title">🏆 排行榜</h3>
+                    <h3 class="group-title">排行榜</h3>
                     <ol class="leaderboard-list" role="list">
-                        <li><span class="rank" aria-hidden="true">01</span><span>SixPigs</span><strong>102</strong></li>
-                        <li><span class="rank" aria-hidden="true">02</span><span>豪闯天下</span><strong>50</strong></li>
+                        <li>
+                            <span class="rank" aria-hidden="true">01</span>
+                            <span>SixPigs</span>
+                            <strong class="player-score">102</strong>
+                        </li>
+                        <li>
+                            <span class="rank" aria-hidden="true">02</span>
+                            <span>豪闯天下</span>
+                            <strong class="player-score">50</strong>
+                        </li>
                     </ol>
                     <p class="leaderboard-note">排行榜还是纯手动更新，想上榜请联系我</p>
                 </div>
@@ -173,15 +225,20 @@ layout: none
         </div>
 
         <section class="card contact-section" id="contact">
-            <div>
+            <div class="contact-copy">
                 <p class="section-kicker" aria-hidden="true">Contact</p>
                 <h2 class="section-title">联系我</h2>
-                <p>如果有有趣的事情，或者你对我在做/计划做的事情感兴趣，欢迎联系。</p>
+                <p>如果有有趣的事情，或者你对我在做/计划做的事情、课程资料感兴趣，欢迎联系。</p>
             </div>
-            <a href="mailto:lenocai@foxmail.com" class="email-btn">
-                <span>lenocai@foxmail.com</span>
-                <span class="btn-arrow" aria-hidden="true">↗</span>
-            </a>
+            <div class="contact-actions">
+                <a href="mailto:lenocai@foxmail.com" class="email-btn">
+                    <span>lenocai@foxmail.com</span>
+                    <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="lenocai@foxmail.com" hidden>
+                    复制邮箱
+                </button>
+            </div>
         </section>
     </main>
 
@@ -190,11 +247,14 @@ layout: none
         <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
     </footer>
 
-    <dialog class="article-modal" id="article-modal" aria-labelledby="article-title">
+    <dialog class="article-modal" id="article-modal" closedby="any" aria-labelledby="article-title">
         <div class="modal-toolbar">
-            <h2 id="article-title"></h2>
+            <div class="modal-heading">
+                <span class="modal-label" id="article-badge" hidden></span>
+                <h1 id="article-title"></h1>
+            </div>
             <form method="dialog">
-                <button class="modal-close" type="submit" aria-label="关闭文章" autofocus>×</button>
+                <button class="modal-close" type="submit" aria-label="关闭阅读器" autofocus>×</button>
             </form>
         </div>
         <div class="modal-body"></div>
@@ -202,6 +262,10 @@ layout: none
             <p role="status"></p>
             <button class="modal-retry" type="button" hidden>重试</button>
         </div>
+        <nav class="modal-pager" id="modalPager" aria-label="课程概要切换" hidden>
+            <button type="button" class="modal-pager-btn" id="modalPrevBtn"></button>
+            <button type="button" class="modal-pager-btn" id="modalNextBtn"></button>
+        </nav>
     </dialog>
 </body>
 </html>
