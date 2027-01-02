@@ -7,15 +7,18 @@ layout: none
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Linus 的个人主页，收录我的项目经历、学习天地（课程体验、历年题、开卷与复习资料、课程概要）、技术栈、文章和兴趣。">
+    <meta name="color-scheme" content="light dark">
     <title>Linus's Homepage</title>
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
     <script>
         try {
-            if (localStorage.getItem('theme') === 'light') {
-                document.documentElement.dataset.theme = 'light';
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light' || saved === 'dark') {
+                document.querySelector('meta[name="color-scheme"]').content = saved;
+                document.documentElement.dataset.theme = saved;
             }
         } catch {
-            // 存储不可用时使用默认主题。
+            // 存储不可用时跟随系统主题偏好。
         }
     </script>
     <link rel="stylesheet" href="/assets/css/style.css">
@@ -26,7 +29,7 @@ layout: none
 
     <header class="header container" id="top">
         <picture class="hero-image" aria-hidden="true">
-            <source media="(max-width: 768px)" srcset="/assets/images/hero-small.webp">
+            <source media="(max-width: 768px)" srcset="/assets/images/hero-small.webp" width="960" height="347">
             <img src="/assets/images/hero.webp" width="1920" height="693" alt="" fetchpriority="high">
         </picture>
         <div class="hero-top">
@@ -45,7 +48,7 @@ layout: none
                 </blockquote>
                 <button class="quote-switch" id="quoteSwitch" type="button" hidden>换一句</button>
             </div>
-            <nav class="hero-nav" aria-label="首页导航">
+            <nav class="hero-nav" aria-label="快捷入口">
                 <a href="#projects">项目经历</a>
                 <a href="#study" class="nav-accent">学习天地</a>
                 <a href="#articles">文章</a>
@@ -100,30 +103,30 @@ layout: none
                 </div>
             </section>
 
-            <section class="card card--study" id="study" aria-labelledby="study-heading">
+            <section class="card card--study" id="study">
                 <div class="study-header">
                     <div>
                         <p class="section-kicker" aria-hidden="true">Study</p>
                         <h2 class="section-title" id="study-heading">学习天地</h2>
                         <p class="section-lead">按课程归档课程体验、期末历年题、开卷与复习资料，以及按日期记录的课程概要。</p>
                     </div>
-                    <p class="study-summary-stats" id="studyMetrics" aria-live="polite">正在加载课程目录…</p>
+                    <p class="study-summary-stats" id="studyMetrics" aria-live="polite" aria-atomic="true">正在加载课程目录…</p>
                 </div>
 
                 <!-- 视图一：课程总览列表 -->
                 <div id="studyListView">
                     <div class="study-toolbar">
                         <div class="study-filters" id="studyFilters" role="group" aria-label="按学科分类筛选课程"></div>
-                        <div class="study-search">
+                        <search class="study-search">
+                            <label class="visually-hidden" for="studySearch">搜索课程、历年题、资料或概要</label>
                             <input
                                 type="search"
                                 id="studySearch"
                                 placeholder="搜索课程、历年题、资料或概要…"
-                                aria-label="搜索课程、历年题、资料或概要"
                                 autocomplete="off"
                             >
                             <button type="button" class="study-search-clear" id="studySearchClear" aria-label="清空搜索" hidden>×</button>
-                        </div>
+                        </search>
                     </div>
 
                     <p class="study-notice" id="studyNotice" hidden></p>
@@ -262,7 +265,7 @@ layout: none
             <p role="status"></p>
             <button class="modal-retry" type="button" hidden>重试</button>
         </div>
-        <nav class="modal-pager" id="modalPager" aria-label="课程概要切换" hidden>
+        <nav class="modal-pager" id="modalPager" aria-label="课程概要上下篇" hidden>
             <button type="button" class="modal-pager-btn" id="modalPrevBtn"></button>
             <button type="button" class="modal-pager-btn" id="modalNextBtn"></button>
         </nav>

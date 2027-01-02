@@ -1,30 +1,80 @@
 const root = document.documentElement;
 
 /* ===========================
-   深浅色主题切换
+   深浅色主题切换（两态：跟随系统 + 反相覆写，跨标签页同步）
    =========================== */
 const themeToggle = document.getElementById('themeToggle');
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getStoredTheme() {
+    try {
+        const value = localStorage.getItem('theme');
+        return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+        return null;
+    }
+}
+
+function getSystemTheme() {
+    return darkSchemeQuery.matches ? 'dark' : 'light';
+}
+
+function getResolvedTheme(stored = getStoredTheme()) {
+    return stored ?? getSystemTheme();
+}
+
+function applyThemePreference(stored) {
+    if (stored === 'light' || stored === 'dark') {
+        if (colorSchemeMeta) colorSchemeMeta.content = stored;
+        root.dataset.theme = stored;
+    } else {
+        if (colorSchemeMeta) colorSchemeMeta.content = 'light dark';
+        delete root.dataset.theme;
+    }
+}
+
 if (themeToggle) {
-    function syncThemeButton() {
-        const light = root.dataset.theme === 'light';
-        themeToggle.querySelector('.theme-label').textContent = light ? '深色模式' : '浅色模式';
+    const themeLabel = themeToggle.querySelector('.theme-label');
+
+    function syncThemeButton(stored = getStoredTheme()) {
+        const resolved = getResolvedTheme(stored);
+        const nextLabel = resolved === 'light' ? '深色模式' : '浅色模式';
+        if (themeLabel) themeLabel.textContent = nextLabel;
+        themeToggle.setAttribute('aria-label', `切换到${nextLabel}`);
     }
 
+    applyThemePreference(getStoredTheme());
     syncThemeButton();
     themeToggle.hidden = false;
+
     themeToggle.addEventListener('click', () => {
-        const light = root.dataset.theme !== 'light';
-        if (light) {
-            root.dataset.theme = 'light';
-        } else {
-            delete root.dataset.theme;
-        }
-        syncThemeButton();
+        const target = getResolvedTheme() === 'light' ? 'dark' : 'light';
+        const nextStored = target === getSystemTheme() ? null : target;
+        applyThemePreference(nextStored);
+        syncThemeButton(nextStored);
         try {
-            localStorage.setItem('theme', light ? 'light' : 'dark');
+            if (nextStored) {
+                localStorage.setItem('theme', nextStored);
+            } else {
+                localStorage.removeItem('theme');
+            }
         } catch {
             // 存储不可用时仍可切换当前页面的主题。
         }
+    });
+
+    // 仅同步按钮文案，不擅自清除用户已显式保存的主题覆写
+    darkSchemeQuery.addEventListener('change', () => {
+        syncThemeButton();
+    });
+
+    // 跨标签页主题变更同步
+    window.addEventListener('storage', event => {
+        if (event.key !== 'theme' && event.key !== null) return;
+        const stored = getStoredTheme();
+        applyThemePreference(stored);
+        syncThemeButton(stored);
     });
 }
 
@@ -91,6 +141,105 @@ if (articleDialog && typeof articleDialog.showModal === 'function') {
     let activeUrl = '';
     let requestController = null;
     let activeSequence = null;
+    let domPurifyPromise = null;
+    let supportsDisplayTransition;
+
+    function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+            return false;
+        }
+        const probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+    }
+
+    function supportsTopLayerExit() {
+        return Boolean(window.CSS?.supports?.('overlay', 'auto')) && canTransitionDisplay();
+    }
+
+    async function closeTopLayer(dialog) {
+        if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+        if (!supportsTopLayerExit()) {
+            dialog.setAttribute('data-closing', '');
+            const animations = dialog.getAnimations({ subtree: true });
+            if (animations.length > 0) {
+                await Promise.race([
+                    Promise.allSettled(animations.map(a => a.finished)),
+                    new Promise(resolve => setTimeout(resolve, 600))
+                ]);
+            }
+            if (!dialog.hasAttribute('data-closing')) return;
+            dialog.removeAttribute('data-closing');
+        }
+        dialog.close();
+    }
+
+    function loadDOMPurify() {
+        domPurifyPromise ??= import('./vendor/dompurify-3.4.17.js').then(mod => mod.default ?? mod);
+        return domPurifyPromise;
+    }
+
+    async function parseSanitizedMarkdownNodes(rawHtml) {
+        if ('parseHTML' in Document && typeof Document.parseHTML === 'function') {
+            const doc = Document.parseHTML(rawHtml);
+            const fragment = document.createDocumentFragment();
+            if (doc.body) {
+                fragment.append(...doc.body.childNodes);
+            }
+            return fragment;
+        }
+        const DOMPurify = await loadDOMPurify();
+        return DOMPurify.sanitize(rawHtml, {
+            USE_PROFILES: { html: true },
+            FORBID_TAGS: ['style'],
+            FORBID_ATTR: ['style'],
+            RETURN_DOM_FRAGMENT: true
+        });
+    }
+
+    function enhanceRenderedMarkdown(fragment) {
+        // 包裹 Markdown 表格并补齐表头 scope，确保无障碍语义与窄屏横滑
+        fragment.querySelectorAll('table').forEach(table => {
+            table.querySelectorAll('thead th').forEach(th => {
+                if (!th.hasAttribute('scope')) th.setAttribute('scope', 'col');
+            });
+            const wrap = document.createElement('div');
+            wrap.className = 'table-wrap';
+            table.parentNode.insertBefore(wrap, table);
+            wrap.append(table);
+        });
+
+        // 可滚动代码块支持键盘聚焦与区域说明
+        fragment.querySelectorAll('pre').forEach(pre => {
+            pre.setAttribute('tabindex', '0');
+            pre.setAttribute('role', 'region');
+            pre.setAttribute('aria-label', '代码块');
+        });
+
+        // 延迟加载文章正文图片，避免阻塞首屏渲染
+        fragment.querySelectorAll('img').forEach(img => {
+            if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+        });
+
+        // 外部链接安全属性
+        fragment.querySelectorAll('a[href]').forEach(anchor => {
+            try {
+                const targetUrl = new URL(anchor.getAttribute('href'), window.location.origin);
+                if (targetUrl.origin !== window.location.origin && /^https?:$/i.test(targetUrl.protocol)) {
+                    anchor.target = '_blank';
+                    anchor.rel = 'noopener noreferrer';
+                }
+            } catch {
+                // 忽略非标准链接
+            }
+        });
+    }
 
     async function loadMarkdown(url) {
         requestController?.abort();
@@ -101,31 +250,19 @@ if (articleDialog && typeof articleDialog.showModal === 'function') {
         retryBtn.hidden = true;
 
         try {
-            const [response, { marked }, { default: DOMPurify }] = await Promise.all([
+            const [response, { marked }] = await Promise.all([
                 fetch(url, { signal }),
-                import('./vendor/marked-18.1.3.js'),
-                import('./vendor/dompurify-3.4.17.js')
+                import('./vendor/marked-18.1.3.js')
             ]);
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
             const markdown = await response.text();
             if (signal.aborted) return;
 
-            const fragment = DOMPurify.sanitize(marked.parse(markdown), {
-                USE_PROFILES: { html: true },
-                FORBID_TAGS: ['style'],
-                FORBID_ATTR: ['style'],
-                RETURN_DOM_FRAGMENT: true
-            });
+            const fragment = await parseSanitizedMarkdownNodes(marked.parse(markdown));
+            if (signal.aborted) return;
 
-            // 包裹 Markdown 表格，确保桌面满宽且窄屏可横向滚动
-            fragment.querySelectorAll('table').forEach(table => {
-                const wrap = document.createElement('div');
-                wrap.className = 'table-wrap';
-                table.parentNode.insertBefore(wrap, table);
-                wrap.append(table);
-            });
-
+            enhanceRenderedMarkdown(fragment);
             contentEl.replaceChildren(fragment);
             statusEl.textContent = '';
         } catch {
@@ -220,6 +357,20 @@ if (articleDialog && typeof articleDialog.showModal === 'function') {
         if (activeUrl) loadMarkdown(activeUrl);
     });
 
+    // 统一路由关闭表单、Esc 与外部点击，使不支持 overlay/discrete display 过渡的浏览器也能平滑退场
+    const closeForm = articleDialog.querySelector('form[method="dialog"]');
+    closeForm?.addEventListener('submit', event => {
+        if (supportsTopLayerExit()) return;
+        event.preventDefault();
+        closeTopLayer(articleDialog);
+    });
+
+    articleDialog.addEventListener('cancel', event => {
+        if (supportsTopLayerExit()) return;
+        event.preventDefault();
+        closeTopLayer(articleDialog);
+    });
+
     // Safari 等不支持 dialog[closedby="any"] 时的精准外部点击关闭兜底
     if (!('closedBy' in HTMLDialogElement.prototype)) {
         const isOutside = (event, dialog) => {
@@ -232,13 +383,14 @@ if (articleDialog && typeof articleDialog.showModal === 'function') {
         });
         articleDialog.addEventListener('pointerup', event => {
             if (pressedOutside && isOutside(event, articleDialog)) {
-                articleDialog.close();
+                closeTopLayer(articleDialog);
             }
         });
     }
 
     articleDialog.addEventListener('close', () => {
         if (articleDialog.open) return;
+        articleDialog.removeAttribute('data-closing');
         requestController?.abort();
         activeSequence = null;
         pagerEl.hidden = true;
@@ -505,20 +657,29 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
         return li;
     }
 
+    let lastOpenedCourseId = null;
+
     function openCourseDetail(courseId, initialTab = 'all') {
+        lastOpenedCourseId = courseId;
         state.activeCourseId = courseId;
         state.activeTab = initialTab;
         studyListView.hidden = true;
         studyDetailView.hidden = false;
         renderCourseDetail();
         updateMetrics(state.courses.length);
+        studyDetailView.querySelector('.detail-head h3')?.focus();
     }
 
     function closeCourseDetail() {
+        const returnCourseId = lastOpenedCourseId;
         state.activeCourseId = null;
         studyDetailView.hidden = true;
         studyListView.hidden = false;
         renderCourseList();
+        if (returnCourseId) {
+            const trigger = studyGrid.querySelector(`.course-open-btn[data-course-id="${CSS.escape(returnCourseId)}"]`);
+            trigger?.focus();
+        }
     }
 
     function renderCourseDetail() {
@@ -541,9 +702,9 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
         backBtn.textContent = '← 返回课程列表';
         backBtn.addEventListener('click', closeCourseDetail);
 
-        const switcher = document.createElement('div');
+        const switcher = document.createElement('nav');
         switcher.className = 'detail-course-switch';
-        switcher.setAttribute('aria-label', '切换其他课程');
+        switcher.setAttribute('aria-label', '切换课程');
         for (const c of state.courses) {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -564,6 +725,7 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
         const head = document.createElement('div');
         head.className = 'detail-head';
         const h3 = document.createElement('h3');
+        h3.tabIndex = -1;
         h3.textContent = course.name;
         const meta = document.createElement('p');
         meta.className = 'detail-meta';
@@ -822,9 +984,7 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
             bTitle.textContent = '课程概要';
 
             const rightControls = document.createElement('div');
-            rightControls.style.display = 'inline-flex';
-            rightControls.style.alignItems = 'center';
-            rightControls.style.gap = '10px';
+            rightControls.className = 'detail-block-tools';
 
             const bCount = document.createElement('span');
             bCount.className = 'detail-block-count';
@@ -979,13 +1139,17 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
         const openBtn = document.createElement('button');
         openBtn.type = 'button';
         openBtn.className = 'course-open-btn';
+        openBtn.dataset.courseId = course.id;
         const openText = document.createElement('span');
         openText.textContent = '进入课程资料';
+        const openSr = document.createElement('span');
+        openSr.className = 'visually-hidden';
+        openSr.textContent = `：${course.name}`;
         const openArrow = document.createElement('span');
         openArrow.className = 'btn-arrow';
         openArrow.setAttribute('aria-hidden', 'true');
         openArrow.textContent = '→';
-        openBtn.append(openText, openArrow);
+        openBtn.append(openText, openSr, openArrow);
         openBtn.addEventListener('click', () => openCourseDetail(course.id, 'all'));
         actions.append(openBtn);
 
@@ -993,7 +1157,11 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
             const quickReviewBtn = document.createElement('button');
             quickReviewBtn.type = 'button';
             quickReviewBtn.className = 'course-quick-review-btn';
-            quickReviewBtn.textContent = '课程体验';
+            quickReviewBtn.append('课程体验');
+            const quickSr = document.createElement('span');
+            quickSr.className = 'visually-hidden';
+            quickSr.textContent = `：${course.name}`;
+            quickReviewBtn.append(quickSr);
             quickReviewBtn.addEventListener('click', () => {
                 if (!openReader) return;
                 openReader({
@@ -1068,13 +1236,18 @@ if (studyListView && studyDetailView && studyGrid && studyFilters && studySearch
         studyGrid.append(fragment);
     }
 
+    let searchTimer = null;
     studySearch.addEventListener('input', () => {
         state.query = studySearch.value;
         studySearchClear.hidden = !state.query;
-        renderCourseList();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            renderCourseList();
+        }, 120);
     });
 
     studySearchClear.addEventListener('click', () => {
+        clearTimeout(searchTimer);
         state.query = '';
         studySearch.value = '';
         studySearchClear.hidden = true;
